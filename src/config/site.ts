@@ -5,19 +5,17 @@ export const siteConfig = {
   shortName: 'Astro Narrow',
   description: 'A content-focused Astro theme inspired by Hugo Narrow.',
   author: {
-    name: 'Astro Narrow',
+    name: "Ranviee's Personal Site",
     title: {
-      en: 'A clean and minimal Astro theme',
-      'zh-cn': '一个干净克制的 Astro 主题'
+      th: 'ตอนนี้มีงานประจำเป็น Dev ให้กับบริษัทแห่งหนึ่งในกรุงเทพ แต่ถ้าผมว่างก็จะมาทำคลิป YouTube บ้าง นั่นล่ะคือเหตุผลว่าทำไมคลิปถึงออกประมาณ 6 เดือนครั้ง'
     },
     description: {
-      en: 'Writing, projects, and notes — a compact space for ideas that keep their shape.',
-      'zh-cn': '写作、项目与笔记 —— 一个保持克制、注重结构感的内容空间。'
+      th: 'เว็บไซต์นี้ผมจะเอาไว้เก็บ Blog เป็นหลัก'
     },
-    avatar: '/favicon.svg',
+    avatar: '/images/avatar.png',
     social: [
-      { name: 'GitHub', url: 'https://github.com/', icon: 'simple-icons:github' },
-      { name: 'Email', url: 'mailto:hello@example.com', icon: 'lucide:mail' }
+      { name: 'GitHub', url: 'https://github.com/Ranviee0/', icon: 'simple-icons:github' },
+      { name: 'YouTube', url: 'https://www.youtube.com/@ranviee', icon: 'lucide:youtube' }
     ]
   },
   contentWidth: '56rem',
@@ -35,7 +33,7 @@ export const siteConfig = {
   // Items are either a registered route id ('posts' | 'projects' | 'archives')
   // or an inline link. Inline links accept internal paths and external URLs:
   // { label: 'Astro', href: 'https://astro.build/', icon: 'lucide:rocket' }
-  // { label: { en: 'About', 'zh-cn': '关于' }, href: '/about/' }
+  // { label: { th: 'เกี่ยวกับ' }, href: '/about/' }
   nav: ['posts', 'projects', 'archives'],
   home: {
     recentPosts: {
@@ -89,8 +87,10 @@ export const siteConfig = {
       enabled: true,
       name: 'CC BY-NC-SA 4.0',
       url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
-      description:
-        'This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.'
+      // Shown after the linked license name, per locale.
+      description: {
+        th: 'งานนี้เผยแพร่ภายใต้สัญญาอนุญาตครีเอทีฟคอมมอนส์ แสดงที่มา-ไม่ใช้เพื่อการค้า-อนุญาตแบบเดียวกัน 4.0 สากล'
+      }
     }
   }
 } satisfies {

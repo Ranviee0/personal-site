@@ -17,7 +17,7 @@ There is no lint or unit-test setup. Formatting is Biome (`biome.json`, options 
 
 ## What this is
 
-A content-focused Astro 7 blog theme ("Astro Narrow"): one narrow reading column, a seeded `color-mix()` palette, Utopia fluid typography, i18n (`en` default + `zh-cn`). Static output only — no SSR. Commit messages in this repo are conventional-commit style, mostly in Chinese.
+A content-focused Astro 7 blog theme ("Astro Narrow"): one narrow reading column, a seeded `color-mix()` palette, Utopia fluid typography, i18n (configured as a single locale, `th`, with Gregorian dates; the multi-locale machinery is kept). Static output only — no SSR. Commit messages in this repo are conventional-commit style, mostly in Chinese.
 
 ## Architecture
 
@@ -33,14 +33,14 @@ All user-facing knobs are TypeScript config, not frontmatter or env:
 
 Three glob-loader collections: `posts`, `projects`, `pages`.
 
-- Content is organized by locale folder: `src/content/posts/en/...`, `.../zh-cn/...`. An entry's locale comes from the first id segment (or explicit `lang` frontmatter); `src/lib/content/entries.ts` holds the canonical helpers (`entryLocale`, `entrySlug`, `getLocalizedEntries`, tag collection, prev/next).
+- Content is organized by locale folder: `src/content/posts/th/...` (one folder per locale). An entry's locale comes from the first id segment (or explicit `lang` frontmatter); `src/lib/content/entries.ts` holds the canonical helpers (`entryLocale`, `entrySlug`, `getLocalizedEntries`, tag collection, prev/next).
 - **Subposts:** a folder inside `posts` whose `index.md` is the parent; sibling files are subposts, ordered by `order` → `date` → filename. Lists/home show only the parent; archives, search, and RSS include subposts; the Dock's TOC panel lists them. The folder logic is in `src/lib/content/entries.ts`.
 - **Projects are frontmatter-only link cards** — the Markdown body is never rendered and no detail routes exist. A `github` link renders the Simple Icons GitHub mark in the card's top-right corner.
 - Posts use `tags` only (no categories). Archives filtering is client-side via query string (`/archives/?tag=X`, `src/scripts/archive-filters.ts`).
 
 ### Routing (`src/pages/`)
 
-Two parallel route trees: the root tree serves the default locale unprefixed (`/posts/...`), and `src/pages/[locale]/` duplicates it for non-default locales (`/zh-cn/posts/...`). A change to one tree usually needs the same change in the other. `[...slug].astro` (both trees) renders the `pages` collection. `api/search.json.ts` emits the search index consumed by MiniSearch in `src/scripts/search.ts`; `rss.xml.ts` and `sitemap.xml.ts` are hand-rolled (no integrations).
+Two parallel route trees: the root tree serves the default locale unprefixed (`/posts/...`), and `src/pages/[locale]/` duplicates it for non-default locales (`/<locale>/posts/...`; it builds nothing while `th` is the only locale). A change to one tree usually needs the same change in the other. `[...slug].astro` (both trees) renders the `pages` collection. `api/search.json.ts` emits the search index consumed by MiniSearch in `src/scripts/search.ts`; `rss.xml.ts` and `sitemap.xml.ts` are hand-rolled (no integrations).
 
 ### Page chrome (dock, context bar, table of contents)
 

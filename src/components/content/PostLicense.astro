@@ -24,7 +24,7 @@ const t = useTranslations(locale);
         <a href={license.url} class="text-accent-text hover:underline">
           {license.name}
         </a>{' '}
-        {locale === 'zh-cn' ? '许可协议。' : license.description}
+        {license.description[locale]}
       </p>
     </section>
   )

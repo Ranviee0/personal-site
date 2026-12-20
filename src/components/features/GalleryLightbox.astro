@@ -1,16 +1,20 @@
 ---
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../../config/i18n';
+import { useTranslations } from '../../i18n/utils';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const labels =
-  locale === 'zh-cn'
-    ? { dialog: '图片查看器', close: '关闭', previous: '上一张', next: '下一张' }
-    : { dialog: 'Image viewer', close: 'Close', previous: 'Previous', next: 'Next' };
+const t = useTranslations(locale);
+const labels = {
+  dialog: t('lightbox.dialog'),
+  close: t('lightbox.close'),
+  previous: t('lightbox.previous'),
+  next: t('lightbox.next')
+};
 ---
 
 <div

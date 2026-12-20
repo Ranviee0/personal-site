@@ -28,18 +28,29 @@ let engine: MiniSearch<SearchDocument> | null = null;
 let indexPromise: Promise<SearchItem[]> | null = null;
 
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const THAI = /\p{Script=Thai}/u;
 const SEGMENT =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+|[\p{L}\p{N}]+/gu;
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+|\p{Script=Thai}+|[\p{L}\p{N}]+/gu;
+const thaiWords =
+  typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
 
 /*
  * Chinese and Japanese have no spaces, so whitespace tokenizing would index a
  * whole sentence as one term. Overlapping bigrams keep partial matches useful,
  * and prefix search still answers a single-character query.
+ *
+ * Thai has no spaces either, and its vowel and tone marks are not letters
+ * (\p{L}), so a Thai run is matched whole and split into dictionary words by
+ * Intl.Segmenter; browsers without it fall back to the bigrams.
  */
 function tokenize(text: string) {
   const tokens: string[] = [];
   for (const [segment] of text.matchAll(SEGMENT)) {
-    if (!CJK.test(segment)) {
+    if (thaiWords && THAI.test(segment)) {
+      for (const word of thaiWords.segment(segment)) {
+        if (word.isWordLike) tokens.push(word.segment);
+      }
+    } else if (!CJK.test(segment) && !THAI.test(segment)) {
       tokens.push(segment);
     } else if (segment.length === 1) {
       tokens.push(segment);

@@ -1,18 +1,14 @@
-export const defaultLocale = 'en';
-export const locales = ['en', 'zh-cn'] as const;
+export const defaultLocale = 'th';
+export const locales = ['th'] as const;
 
 export type Locale = (typeof locales)[number];
 
 export const localeMeta: Record<Locale, { label: string; htmlLang: string; dateLocale: string }> = {
-  en: {
-    label: 'English',
-    htmlLang: 'en',
-    dateLocale: 'en'
-  },
-  'zh-cn': {
-    label: '简体中文',
-    htmlLang: 'zh-CN',
-    dateLocale: 'zh-CN'
+  th: {
+    label: 'ไทย',
+    htmlLang: 'th',
+    // Gregorian years (20 ธันวาคม 2026); plain `th` would show the Buddhist era year (2569).
+    dateLocale: 'th-TH-u-ca-gregory'
   }
 };
 

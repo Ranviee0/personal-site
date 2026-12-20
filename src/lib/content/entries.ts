@@ -79,7 +79,7 @@ export function collectTagTerms(posts: Post[], locale: Locale): ArchiveTerm[] {
     for (const term of terms) counts.set(term, (counts.get(term) || 0) + 1);
   }
 
-  const collator = new Intl.Collator(locale === 'zh-cn' ? 'zh-CN' : locale);
+  const collator = new Intl.Collator(localeMeta[locale].htmlLang);
   return [...counts.entries()]
     .map(([value, count]) => ({ value, count }))
     .sort((a, b) => b.count - a.count || collator.compare(a.value, b.value));

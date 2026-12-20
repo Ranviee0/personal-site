@@ -18,7 +18,7 @@ const isTimeline = entry.data.layout === 'timeline';
 <BaseLayout
   title={entry.data.title}
   description={entry.data.description}
-  locale="en"
+  locale={defaultLocale}
   headings={headings}
   toc={entry.data.toc}
   comments={entry.data.comments}
@@ -28,7 +28,7 @@ const isTimeline = entry.data.layout === 'timeline';
     title={entry.data.title}
     description={entry.data.description}
     date={entry.data.date}
-    locale="en"
+    locale={defaultLocale}
   />
   <article class:list={['prose mb-12', { 'timeline-prose': isTimeline }]}>
     <Content />
