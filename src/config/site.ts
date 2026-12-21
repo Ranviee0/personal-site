@@ -1,9 +1,9 @@
 import type { Locale } from './i18n';
 
 export const siteConfig = {
-  name: 'Astro Narrow',
-  shortName: 'Astro Narrow',
-  description: 'A content-focused Astro theme inspired by Hugo Narrow.',
+  name: "Ranviee's Personal Site",
+  shortName: 'Ranviee Site',
+  description: 'เว็บไซต์ส่วนตัว',
   author: {
     name: "Ranviee's Personal Site",
     title: {
@@ -84,7 +84,7 @@ export const siteConfig = {
   post: {
     relatedCount: 3,
     license: {
-      enabled: true,
+      enabled: false,
       name: 'CC BY-NC-SA 4.0',
       url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
       // Shown after the linked license name, per locale.

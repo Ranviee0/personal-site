@@ -144,9 +144,13 @@ function parentIdOf(entry: Post) {
   return segments.slice(0, -1).join('/');
 }
 
-/** The parent of a group is the folder's index file. */
+/**
+ * The parent of a group is the folder's index file. Strapi posts have no file:
+ * their loader already nests a part's id under its parent's, so any of them can
+ * head a series.
+ */
 function isIndexFile(entry: Post) {
-  return /\/index\.(md|mdx)$/.test(entry.filePath ?? '');
+  return !entry.filePath || /\/index\.(md|mdx)$/.test(entry.filePath);
 }
 
 /**

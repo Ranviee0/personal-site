@@ -17,9 +17,18 @@ import { defaultLocale } from '../../config/i18n';
  *   cover        Media, single image
  *   toc, comments, math, mermaid, gallery, lightbox   Boolean, all optional
  *
- * Only published entries are fetched. Strapi posts are standalone: subposts
- * (series) still need local Markdown folders. A local post wins over a
- * Strapi post with the same slug.
+ * Series (subposts), both optional:
+ *   post         Relation, Many-to-one, Post → Post ("Post has many Posts"):
+ *                the part's parent; the inverse field (`posts`) is not read
+ *   order        Number (integer), the part's place in its series
+ *
+ * A post with no parent is a standalone post or the first page of a series;
+ * a post with a parent becomes a part at /posts/<parent-slug>/<slug>/, the
+ * same id a local `posts/th/<parent-slug>/<slug>.md` gets. Series are one
+ * level deep: the parent must not have a parent of its own.
+ *
+ * Only published entries are fetched, so publish the parent before its
+ * parts. A local post wins over a Strapi post with the same slug.
  */
 
 type StrapiPost = {
@@ -33,9 +42,17 @@ type StrapiPost = {
   publishedAt?: string | null;
   tags?: string | string[] | null;
   cover?: { url?: string | null } | null;
+  order?: number | null;
+  /** The series parent (see `post` above). */
+  post?: { documentId?: string; slug?: string | null } | null;
 } & Partial<Record<(typeof flags)[number], boolean | null>>;
 
 const flags = ['toc', 'comments', 'math', 'mermaid', 'gallery', 'lightbox'] as const;
+
+/** A post's parent, ignoring a post set as its own parent (easy to do in the admin). */
+function parentOf(entry: StrapiPost) {
+  return entry.post && entry.post.documentId !== entry.documentId ? entry.post : undefined;
+}
 
 async function fetchPosts(url: string, token: string | undefined) {
   const posts: StrapiPost[] = [];
@@ -90,6 +107,9 @@ export function withStrapiPosts(local: Loader, options: { url?: string; token?: 
       const absolute = (path: string) => (/^(https?:)?\/\//.test(path) ? path : `${url}${path}`);
 
       const posts = await fetchPosts(url, options.token);
+      const byDocumentId = new Map(posts.map((post) => [post.documentId, post]));
+      // What the glob loader filled, taken before any Strapi post is added.
+      const localIds = new Set(store.keys());
       let loaded = 0;
       for (const post of posts) {
         const slug = post.slug?.trim();
@@ -97,7 +117,36 @@ export function withStrapiPosts(local: Loader, options: { url?: string; token?: 
           logger.warn(`Skipping Strapi post ${post.documentId}: it has no slug.`);
           continue;
         }
-        const id = `${defaultLocale}/${slug}`;
+        let id = `${defaultLocale}/${slug}`;
+        const link = parentOf(post);
+        if (post.post && !link) {
+          logger.warn(
+            `Strapi post "${slug}" is set as its own parent; treating it as having none.`
+          );
+        }
+        if (link) {
+          const parent = link.documentId ? byDocumentId.get(link.documentId) : undefined;
+          const parentSlug = parent?.slug?.trim();
+          if (!parent || !parentSlug) {
+            logger.warn(
+              `Skipping Strapi post "${slug}": its parent is not published or has no slug.`
+            );
+            continue;
+          }
+          if (parentOf(parent)) {
+            logger.warn(
+              `Skipping Strapi post "${slug}": its parent "${parentSlug}" is itself a part of a series. Series are one level deep.`
+            );
+            continue;
+          }
+          if (localIds.has(`${defaultLocale}/${parentSlug}`)) {
+            logger.warn(
+              `Skipping Strapi post "${slug}": its parent "${parentSlug}" lost to a local post with that slug.`
+            );
+            continue;
+          }
+          id = `${defaultLocale}/${parentSlug}/${slug}`;
+        }
         if (store.has(id)) {
           logger.warn(`Skipping Strapi post "${slug}": a local post already uses that slug.`);
           continue;
@@ -122,6 +171,7 @@ export function withStrapiPosts(local: Loader, options: { url?: string; token?: 
             updatedDate: post.updatedDate || undefined,
             cover: post.cover?.url ? absolute(post.cover.url) : undefined,
             tags: tags.map((tag) => String(tag).trim()).filter(Boolean),
+            order: typeof post.order === 'number' ? post.order : undefined,
             ...Object.fromEntries(
               flags.filter((flag) => typeof post[flag] === 'boolean').map((f) => [f, post[f]])
             )
