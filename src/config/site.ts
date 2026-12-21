@@ -89,7 +89,7 @@ export const siteConfig = {
       url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
       // Shown after the linked license name, per locale.
       description: {
-        th: 'งานนี้เผยแพร่ภายใต้สัญญาอนุญาตครีเอทีฟคอมมอนส์ แสดงที่มา-ไม่ใช้เพื่อการค้า-อนุญาตแบบเดียวกัน 4.0 สากล'
+        th: 'This work is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.'
       }
     }
   }

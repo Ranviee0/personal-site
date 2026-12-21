@@ -19,17 +19,17 @@ export type NavigationItem = {
 // System routes addressable by id from siteConfig.nav.
 const routeRegistry = {
   posts: {
-    label: { th: 'บทความ' },
+    label: { th: 'Articles' },
     href: '/posts/',
     icon: 'lucide:file-text'
   },
   projects: {
-    label: { th: 'โปรเจกต์' },
+    label: { th: 'Projects' },
     href: '/projects/',
     icon: 'lucide:layers'
   },
   archives: {
-    label: { th: 'คลังบทความ' },
+    label: { th: 'Archives' },
     href: '/archives/',
     icon: 'lucide:archive'
   }

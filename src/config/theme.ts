@@ -25,14 +25,14 @@ export const seedColor = (seed: SeedRecipe) => `oklch(${seed.l} ${seed.c} ${seed
    only preset whose seed is tuned near-black. */
 export const seedPresets: ReadonlyArray<SeedRecipe & { id: string; name: Record<Locale, string> }> =
   [
-    { id: 'ink', name: { th: 'หมึก' }, l: 0.3, c: 0.01, h: 285 },
-    { id: 'red', name: { th: 'แดง' }, l: 0.58, c: 0.22, h: 26 },
-    { id: 'rose', name: { th: 'กุหลาบ' }, l: 0.69, c: 0.19, h: 352 },
-    { id: 'amber', name: { th: 'อำพัน' }, l: 0.67, c: 0.16, h: 58 },
-    { id: 'grass', name: { th: 'เขียวหญ้า' }, l: 0.65, c: 0.15, h: 147 },
-    { id: 'teal', name: { th: 'เขียวอมฟ้า' }, l: 0.65, c: 0.11, h: 182 },
-    { id: 'blue', name: { th: 'น้ำเงิน' }, l: 0.56, c: 0.21, h: 258 },
-    { id: 'violet', name: { th: 'ม่วง' }, l: 0.54, c: 0.18, h: 288 }
+    { id: 'ink', name: { th: 'Ink' }, l: 0.3, c: 0.01, h: 285 },
+    { id: 'red', name: { th: 'Red' }, l: 0.58, c: 0.22, h: 26 },
+    { id: 'rose', name: { th: 'Rose' }, l: 0.69, c: 0.19, h: 352 },
+    { id: 'amber', name: { th: 'Amber' }, l: 0.67, c: 0.16, h: 58 },
+    { id: 'grass', name: { th: 'Grass' }, l: 0.65, c: 0.15, h: 147 },
+    { id: 'teal', name: { th: 'Teal' }, l: 0.65, c: 0.11, h: 182 },
+    { id: 'blue', name: { th: 'Blue' }, l: 0.56, c: 0.21, h: 258 },
+    { id: 'violet', name: { th: 'Violet' }, l: 0.54, c: 0.18, h: 288 }
   ] as const;
 
 /* The monochrome recipe used when no custom seed is stored. */
@@ -58,8 +58,8 @@ export const seedLimits = {
 export const defaultScheme = 'plain';
 
 export const schemes: ReadonlyArray<{ id: string; name: Record<Locale, string> }> = [
-  { id: 'plain', name: { th: 'เรียบ' } },
-  { id: 'tinted', name: { th: 'แต้มสี' } },
-  { id: 'vivid', name: { th: 'สดใส' } },
-  { id: 'soft', name: { th: 'นุ่มนวล' } }
+  { id: 'plain', name: { th: 'Plain' } },
+  { id: 'tinted', name: { th: 'Tinted' } },
+  { id: 'vivid', name: { th: 'Vivid' } },
+  { id: 'soft', name: { th: 'Soft' } }
 ];

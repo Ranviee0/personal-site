@@ -7,8 +7,10 @@ export const localeMeta: Record<Locale, { label: string; htmlLang: string; dateL
   th: {
     label: 'ไทย',
     htmlLang: 'th',
-    // Gregorian years (20 ธันวาคม 2026); plain `th` would show the Buddhist era year (2569).
-    dateLocale: 'th-TH-u-ca-gregory'
+    // The UI is English while posts are Thai, so dates read "21 December 2026".
+    // For Thai months with Gregorian years use 'th-TH-u-ca-gregory'; plain `th`
+    // would show the Buddhist era year (2569).
+    dateLocale: 'en-GB'
   }
 };
 
