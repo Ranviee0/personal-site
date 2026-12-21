@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { locales } from './config/i18n';
+import { withStrapiPosts } from './lib/content/strapi';
 
 const taxonomyTerm = z.string().trim().min(1);
 const localeEnum = z.enum(locales);
@@ -23,7 +24,11 @@ const baseSchema = z.object({
 });
 
 const posts = defineCollection({
-  loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
+  // Local Markdown, plus published Strapi posts when STRAPI_URL is set.
+  loader: withStrapiPosts(glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }), {
+    url: import.meta.env.STRAPI_URL,
+    token: import.meta.env.STRAPI_TOKEN
+  }),
   schema: baseSchema.extend({
     date: z.coerce.date(),
     tags: z.array(taxonomyTerm).default([]),

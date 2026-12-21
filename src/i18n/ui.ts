@@ -34,7 +34,7 @@ export const ui = {
     'dock.seedLightness': 'ความสว่าง',
     'dock.seedWheel': 'วงล้อสี (ลากเพื่อเลือกเฉดสีและความสดสี)',
     'dock.top': 'กลับขึ้นด้านบน',
-    'home.recentPosts': 'บทความล่าสุด',
+    'home.recentPosts': 'Latest Blog',
     'home.viewAll': 'ดูทั้งหมด',
     'license.label': 'สัญญาอนุญาต',
     'lightbox.close': 'ปิด',

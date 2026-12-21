@@ -35,6 +35,7 @@ Three glob-loader collections: `posts`, `projects`, `pages`.
 
 - Content is organized by locale folder: `src/content/posts/th/...` (one folder per locale). An entry's locale comes from the first id segment (or explicit `lang` frontmatter); `src/lib/content/entries.ts` holds the canonical helpers (`entryLocale`, `entrySlug`, `getLocalizedEntries`, tag collection, prev/next).
 - **Subposts:** a folder inside `posts` whose `index.md` is the parent; sibling files are subposts, ordered by `order` → `date` → filename. Lists/home show only the parent; archives, search, and RSS include subposts; the Dock's TOC panel lists them. The folder logic is in `src/lib/content/entries.ts`.
+- **Strapi:** when `STRAPI_URL` (and `STRAPI_TOKEN`, a read-only API token) is set, `posts` also loads published posts from Strapi 5 at build time (`src/lib/content/strapi.ts`, which documents the expected content type). The glob loader runs first because it deletes entries it didn't load; Strapi posts are standalone (no subposts), and a local post wins on a slug clash. New Strapi content needs a rebuild (or a dev-server restart).
 - **Projects are frontmatter-only link cards** — the Markdown body is never rendered and no detail routes exist. A `github` link renders the Simple Icons GitHub mark in the card's top-right corner.
 - Posts use `tags` only (no categories). Archives filtering is client-side via query string (`/archives/?tag=X`, `src/scripts/archive-filters.ts`).
 

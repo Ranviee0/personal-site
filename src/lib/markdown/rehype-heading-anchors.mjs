@@ -8,12 +8,15 @@ function textContent(node) {
 }
 
 function slugify(value) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-');
+  return (
+    value
+      .toLowerCase()
+      .trim()
+      // \p{M} keeps combining marks: Thai vowels and tone marks, Devanagari, …
+      .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+  );
 }
 
 function walk(node, visitor) {
