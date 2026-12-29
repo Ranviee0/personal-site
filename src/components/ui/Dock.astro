@@ -9,7 +9,14 @@ import {
 } from '../../config/i18n';
 import { getNavigation } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
-import { defaultScheme, schemes, seedColor, seedLimits, seedPresets } from '../../config/theme';
+import {
+  defaultScheme,
+  defaultSeed,
+  schemes,
+  seedColor,
+  seedLimits,
+  seedPresets
+} from '../../config/theme';
 import { useTranslations } from '../../i18n/utils';
 import TocPanel from '../features/TocPanel.astro';
 import type { TocHeading, TocSubposts } from '../features/TocPanel.astro';
@@ -67,7 +74,6 @@ const colorSchemes = [
   { value: 'dark', icon: 'lucide:moon', label: t('colorMode.dark') }
 ] as const;
 const homeHref = getLocalePath(locale, '/');
-const inkSeed = seedPresets[0];
 const parsedContentWidth = /^\d+(?:\.\d+)?rem$/.test(siteConfig.contentWidth)
   ? Number.parseFloat(siteConfig.contentWidth)
   : 56;
@@ -308,18 +314,18 @@ const maximumContentWidth = Math.ceil(defaultContentWidth + 24);
                 aria-label={labels.seedWheel}
                 aria-valuemin={seedLimits.hue.min}
                 aria-valuemax={seedLimits.hue.max}
-                aria-valuenow={Math.round(inkSeed.h)}
+                aria-valuenow={Math.round(defaultSeed.h)}
               >
                 <span class="seed-wheel-thumb" aria-hidden="true"></span>
               </div>
               <div class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs text-fg-muted">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-medium">{labels.seedHue}</span>
-                  <output data-seed-h-output class="tabular-nums">{Math.round(inkSeed.h)}°</output>
+                  <output data-seed-h-output class="tabular-nums">{Math.round(defaultSeed.h)}°</output>
                 </div>
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-medium">{labels.seedChroma}</span>
-                  <output data-seed-c-output class="tabular-nums">{inkSeed.c.toFixed(2)}</output>
+                  <output data-seed-c-output class="tabular-nums">{defaultSeed.c.toFixed(2)}</output>
                 </div>
               </div>
             </div>
@@ -334,7 +340,7 @@ const maximumContentWidth = Math.ceil(defaultContentWidth + 24);
                 min={seedLimits.lightness.min}
                 max={seedLimits.lightness.max}
                 step="0.01"
-                value={inkSeed.l}
+                value={defaultSeed.l}
                 class="seed-slider min-w-0 flex-1"
                 aria-label={labels.seedLightness}
               />
@@ -342,7 +348,7 @@ const maximumContentWidth = Math.ceil(defaultContentWidth + 24);
                 data-seed-l-output
                 for="seed-lightness"
                 class="w-12 shrink-0 text-right text-xs text-fg-muted tabular-nums"
-                >{Math.round(inkSeed.l * 100)}%</output
+                >{Math.round(defaultSeed.l * 100)}%</output
               >
             </div>
           </div>

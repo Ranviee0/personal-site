@@ -1,5 +1,6 @@
 import {
   defaultScheme,
+  defaultSeed,
   defaultTheme,
   inkSeed,
   seedLimits,
@@ -61,10 +62,14 @@ function writeStoredSeed(seed: SeedRecipe | null) {
   else localStorage.removeItem(SEED_KEY);
 }
 
-/* Apply a recipe inline, or restore the ink theme (no inline values). */
+const seedMatches = (a: SeedRecipe, b: SeedRecipe) =>
+  Math.abs(a.l - b.l) < 1e-3 && Math.abs(a.c - b.c) < 1e-3 && Math.abs(a.h - b.h) < 1e-3;
+
+/* Apply a recipe inline, or restore the default theme (no inline values). The
+   ink recipe keeps its own theme, whose CSS block binds the accent to the ink. */
 function applySeed(seed: SeedRecipe | null) {
   if (seed) {
-    root.dataset.theme = 'custom';
+    root.dataset.theme = seedMatches(seed, inkSeed) ? 'ink' : 'custom';
     root.style.setProperty('--seed-recipe-l', String(seed.l));
     root.style.setProperty('--seed-recipe-c', String(seed.c));
     root.style.setProperty('--seed-recipe-h', String(seed.h));
@@ -76,11 +81,8 @@ function applySeed(seed: SeedRecipe | null) {
   }
 }
 
-const seedMatches = (a: SeedRecipe, b: SeedRecipe) =>
-  Math.abs(a.l - b.l) < 1e-3 && Math.abs(a.c - b.c) < 1e-3 && Math.abs(a.h - b.h) < 1e-3;
-
 function currentSeed(): SeedRecipe {
-  return readStoredSeed() ?? inkSeed;
+  return readStoredSeed() ?? defaultSeed;
 }
 
 function syncSeedControls(seed: SeedRecipe) {
@@ -268,10 +270,11 @@ document.addEventListener('click', (event) => {
   const presetButton = target.closest<HTMLElement>('[data-seed-preset]');
   if (presetButton?.dataset.seedPreset) {
     const preset = seedPresets.find((item) => item.id === presetButton.dataset.seedPreset);
-    const seed = preset && preset.id !== 'ink' ? preset : null;
+    // Choosing the default preset clears the stored seed.
+    const seed = preset && preset.id !== defaultTheme ? preset : null;
     writeStoredSeed(seed);
     applySeed(seed);
-    syncSeedControls(seed ?? inkSeed);
+    syncSeedControls(seed ?? defaultSeed);
     return;
   }
 

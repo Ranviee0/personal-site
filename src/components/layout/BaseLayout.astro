@@ -2,7 +2,7 @@
 import '../../styles/global.css';
 import { defaultLocale, getLocalePath, localeMeta, type Locale } from '../../config/i18n';
 import { siteConfig } from '../../config/site';
-import { defaultScheme, defaultTheme } from '../../config/theme';
+import { defaultScheme, defaultTheme, inkSeed } from '../../config/theme';
 import ContextBar from './ContextBar.astro';
 import type { Crumb } from './ContextBar.astro';
 import Footer from './Footer.astro';
@@ -72,7 +72,10 @@ const themeInit = `
   try {
     const seed = JSON.parse(localStorage.getItem('seed') || 'null');
     if (seed && typeof seed.l === 'number') {
-      root.dataset.theme = 'custom';
+      // Mirrors applySeed in theme-controls.ts: the ink recipe keeps its own theme.
+      const ink = ${JSON.stringify(inkSeed)};
+      const isInk = ['l', 'c', 'h'].every((key) => Math.abs(seed[key] - ink[key]) < 1e-3);
+      root.dataset.theme = isInk ? 'ink' : 'custom';
       root.style.setProperty('--seed-recipe-l', String(seed.l));
       root.style.setProperty('--seed-recipe-c', String(seed.c));
       root.style.setProperty('--seed-recipe-h', String(seed.h));

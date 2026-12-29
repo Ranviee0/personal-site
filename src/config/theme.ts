@@ -1,11 +1,13 @@
 import type { Locale } from './i18n';
 
 /*
- * The default theme id. Visitors pick any other color from the Dock — a row
- * of preset swatches plus hue / chroma / lightness sliders — which applies
- * `data-theme="custom"` and inline `--seed-recipe-*` channel values.
+ * The default theme id: one of `seedPresets` below, with a matching
+ * `[data-theme='<id>']` recipe block in tokens.css. Visitors pick any other
+ * color from the Dock — a row of preset swatches plus hue / chroma /
+ * lightness sliders — which applies `data-theme="custom"` and inline
+ * `--seed-recipe-*` channel values.
  */
-export const defaultTheme = 'ink';
+export const defaultTheme = 'violet';
 
 /*
  * A seed is `oklch(l c h)` — the single color every token is mixed from.
@@ -21,8 +23,8 @@ export interface SeedRecipe {
 
 export const seedColor = (seed: SeedRecipe) => `oklch(${seed.l} ${seed.c} ${seed.h})`;
 
-/* Preset swatches shown in the Dock. `ink` is the monochrome default and the
-   only preset whose seed is tuned near-black. */
+/* Preset swatches shown in the Dock. `ink` is the monochrome preset and the
+   only one whose seed is tuned near-black. */
 export const seedPresets: ReadonlyArray<SeedRecipe & { id: string; name: Record<Locale, string> }> =
   [
     { id: 'ink', name: { th: 'Ink' }, l: 0.3, c: 0.01, h: 285 },
@@ -35,8 +37,18 @@ export const seedPresets: ReadonlyArray<SeedRecipe & { id: string; name: Record<
     { id: 'violet', name: { th: 'Violet' }, l: 0.54, c: 0.18, h: 288 }
   ] as const;
 
-/* The monochrome recipe used when no custom seed is stored. */
-export const inkSeed: SeedRecipe = seedPresets[0];
+function presetSeed(id: string): SeedRecipe {
+  const preset = seedPresets.find((item) => item.id === id);
+  if (!preset) throw new Error(`No seed preset "${id}" in src/config/theme.ts`);
+  return { l: preset.l, c: preset.c, h: preset.h };
+}
+
+/* The recipe of the default theme, shown when no custom seed is stored. */
+export const defaultSeed = presetSeed(defaultTheme);
+
+/* The monochrome recipe. When chosen it keeps `data-theme="ink"`, whose block
+   in tokens.css binds the accent to the ink. */
+export const inkSeed = presetSeed('ink');
 
 /*
  * Custom picker limits — mirrored as `--picker-*` in tokens.css so the

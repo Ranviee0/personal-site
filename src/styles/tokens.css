@@ -161,13 +161,20 @@
 }
 
 /*
- * Themes. `ink` is the monochrome default and binds the solid accent to the
- * ink itself (it would otherwise vanish on the dark canvas). Any other seed
+ * Themes. `violet` is the default (`defaultTheme` in src/config/theme.ts).
+ * `ink` is the monochrome preset and binds the solid accent to the ink itself
+ * (it would otherwise vanish on the dark canvas). Any other seed
  * comes from the Dock picker at runtime (`data-theme="custom"` + inline
  * `--seed-recipe-*`), falling through to the generic :root recipe above.
  * Hard-code a theme the same way: set the recipe channels, not `--seed`, so
  * color schemes can still re-tune it.
  */
+[data-theme='violet'] {
+  --seed-recipe-l: 0.54;
+  --seed-recipe-c: 0.18;
+  --seed-recipe-h: 288;
+}
+
 [data-theme='ink'] {
   --seed-recipe-l: 0.3;
   --seed-recipe-c: 0.01;
