@@ -1,5 +1,6 @@
 ---
 title: "Appearance"
+draft: true
 description: "The seed color system, the Dock's picker and sliders, and hard-coding your own theme."
 date: 2026-06-27
 order: 3

@@ -1,5 +1,6 @@
 ---
 title: "Content and Subposts"
+draft: true
 description: "Post frontmatter, folder-based subposts, project cards, tags, and locales."
 date: 2026-06-27
 order: 2

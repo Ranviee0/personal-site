@@ -1,5 +1,6 @@
 ---
 title: "Theme Guide"
+draft: true
 description: "Configure Astro Narrow from a single tour: site setup, content model, and appearance."
 date: 2026-06-27
 tags: ["Guide", "Astro"]

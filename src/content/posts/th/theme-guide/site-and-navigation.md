@@ -1,5 +1,6 @@
 ---
 title: "Site and Navigation"
+draft: true
 description: "Identity, navigation links, home page sections, and pagination in site.ts."
 date: 2026-06-27
 order: 1

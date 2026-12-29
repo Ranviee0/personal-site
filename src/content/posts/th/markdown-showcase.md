@@ -1,5 +1,6 @@
 ---
 title: "Markdown Showcase"
+draft: true
 description: "Everything the theme renders: typography, alerts, tabs, tables, code, galleries, math, and diagrams."
 date: 2026-06-26
 cover: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80"
